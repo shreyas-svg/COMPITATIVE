@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Canvas Drawing</title>
+</head>
+
+<body>
+
+<h2>Canvas Drawing Program</h2>
+
+<!-- Drawing area -->
+<canvas id="myCanvas" width="500" height="400" style=" border: 25px solid black;" ></canvas>
+
+<script>
+
+// Get canvas
+var canvas = document.getElementById("myCanvas");
+
+// Get drawing tool
+var ctx = canvas.getContext("2d");
+
+// Check if user is drawing
+var isDrawing = false;
+
+
+// Function when mouse button is pressed
+function startDrawing(event)
+{
+    isDrawing = true;
+
+    // Get mouse position
+    var x = event.clientX - canvas.offsetLeft;
+    var y = event.clientY - canvas.offsetTop;
+
+    // Start drawing
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+}
+
+
+// Function when mouse moves
+function drawLine(event)
+{
+    if(isDrawing)
+    {
+        var x = event.clientX - canvas.offsetLeft;
+        var y = event.clientY - canvas.offsetTop;
+
+        ctx.lineTo(x, y);
+        ctx.stroke();
+    }
+}
+
+
+// Function when mouse button released
+function stopDrawing()
+{
+    isDrawing = false;
+}
+
+
+// Mouse events
+canvas.addEventListener("mousedown", startDrawing);
+canvas.addEventListener("mousemove", drawLine);
+canvas.addEventListener("mouseup", stopDrawing);
+
+</script>
+
+</body>
+</html>

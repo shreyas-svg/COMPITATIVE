@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html ng-app="planetApp">
+
+<head>
+    <title>Planet Table</title>
+
+    <!-- AngularJS CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <style>
+        table {
+            width:auto;
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+            
+
+        }
+
+        input, select {
+            margin: 10px;
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body ng-controller="PlanetController">
+
+    <h2 align="center">Planet Information</h2>
+
+    <!-- Search Box -->
+    <center>
+        <input type="text" ng-model="searchText" placeholder="Search planet">
+        
+        <!-- Sort Dropdown -->
+        <select ng-model="sortColumn">
+            <option value="name">Name</option>
+            <option value="type">Type</option>
+            <option value="distance">Distance</option>
+            <option value="moons">Moons</option>
+        </select>
+    </center>
+
+    <!-- Table -->
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Distance from Sun</th>
+            <th>Number of Moons</th>
+        </tr>
+
+        <tr ng-repeat="planet in planets | filter:searchText | orderBy:sortColumn">
+            <td>{{planet.name}}</td>
+            <td>{{planet.type}}</td>
+            <td>{{planet.distance}}</td>
+            <td>{{planet.moons}}</td>
+        </tr>
+    </table>
+
+<script>
+var app = angular.module("planetApp", []);
+
+app.controller("PlanetController", function($scope) {
+
+    $scope.planets = [
+        {name: "Mercury", type: "Rocky", distance: 58, moons: 0},
+        {name: "Venus", type: "Rocky", distance: 108, moons: 0},
+        {name: "Earth", type: "Rocky", distance: 150, moons: 1},
+        {name: "Mars", type: "Rocky", distance: 228, moons: 2},
+        {name: "Jupiter", type: "Gas Giant", distance: 778, moons: 95},
+        {name: "Saturn", type: "Gas Giant", distance: 1433, moons: 146},
+        {name: "Uranus", type: "Ice Giant", distance: 2872, moons: 27},
+        {name: "Neptune", type: "Ice Giant", distance: 4495, moons: 14}
+    ];
+
+});
+</script>
+
+</body>
+</html>
+

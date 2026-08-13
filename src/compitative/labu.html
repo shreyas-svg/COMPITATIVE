@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+    <script>
+        function validateForm() {
+            // First Name
+            let fname = document.forms["regForm"]["fname"].value;
+            let lname = document.forms["regForm"]["lname"].value;
+            let email = document.forms["regForm"]["email"].value;
+            let password = document.forms["regForm"]["password"].value;
+            let address = document.forms["regForm"]["address"].value;
+            let mobile = document.forms["regForm"]["mobile"].value;
+            let gender = document.forms["regForm"]["gender"].value;
+
+            // First Name Validation
+            let namePattern = /^[A-Za-z]+$/;
+            if (fname == "") {
+                alert("First Name should not be empty");
+                return false;
+            }
+            if (!namePattern.test(fname)) {
+                alert("First Name should contain only alphabets");
+                return false;
+            }
+            if (fname.length < 6) {
+                alert("First Name should be at least 6 characters");
+                return false;
+            }
+
+            // Last Name Validation
+            if (lname == "") {
+                alert("Last Name should not be empty");
+                return false;
+            }
+            if (!namePattern.test(lname)) {
+                alert("Last Name should contain only alphabets");
+                return false;
+            }
+
+            // Email Validation
+            let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$/;
+            if (email == "") {
+                alert("Email should not be empty");
+                return false;
+            }
+            if (!emailPattern.test(email)) {
+                alert("Enter valid Email ID");
+                return false;
+            }
+
+            // Password Validation
+            let passPattern = /^[A-Za-z0-9]+$/;
+            if (password == "") {
+                alert("Password should not be empty");
+                return false;
+            }
+            if (password.length < 6) {
+                alert("Password should be at least 6 characters");
+                return false;
+            }
+            if (!passPattern.test(password)) {
+                alert("Password should contain only letters and numbers");
+                return false;
+            }
+
+            // Address Validation
+            if (address == "") {
+                alert("Address should not be empty");
+                return false;
+            }
+
+            // Mobile Validation
+            let mobilePattern = /^[0-9]{10}$/;
+            if (mobile == "") {
+                alert("Mobile number should not be empty");
+                return false;
+            }
+            if (!mobilePattern.test(mobile)) {
+                alert("Mobile number must contain exactly 10 digits");
+                return false;
+            }
+
+            // Gender Validation
+            if (gender == "") {
+                alert("Please select gender");
+                return false;
+            }
+
+            // Success Message
+            alert("Registration done successfully");
+            return true;
+        }
+
+        function resetForm() {
+            document.getElementById("regForm").reset();
+        }
+    </script>
+</head>
+<body>
+
+    <h2 align="center">Presidency University Student Registration</h2>
+
+    <form name="regForm" id="regForm" onsubmit="return validateForm()">
+        <table align="center" cellpadding="8">
+
+            <tr>
+                <td>First Name:</td>
+                <td><input type="text" name="fname"></td>
+            </tr>
+
+            <tr>
+                <td>Last Name:</td>
+                <td><input type="text" name="lname"></td>
+            </tr>
+
+            <tr>
+                <td>Email ID:</td>
+                <td><input type="text" name="email"></td>
+            </tr>
+
+            <tr>
+                <td>Password:</td>
+                <td><input type="password" name="password"></td>
+            </tr>
+
+            <tr>
+                <td>Address:</td>
+                <td><textarea name="address"></textarea></td>
+            </tr>
+
+            <tr>
+                <td>Mobile Number:</td>
+                <td><input type="text" name="mobile"></td>
+            </tr>
+
+            <tr>
+                <td>Gender:</td>
+                <td>
+                    <input type="radio" name="gender" value="Male"> Male
+                    <input type="radio" name="gender" value="Female"> Female
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    <input type="submit" value="Submit">
+                </td>
+                <td>
+                    <input type="button" value="Cancel" onclick="resetForm()">
+                </td>
+            </tr>
+
+        </table>
+    </form>
+
+</body>
+</html>

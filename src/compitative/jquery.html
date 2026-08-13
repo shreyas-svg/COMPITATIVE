@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Fading Effects</title>
+
+    <!-- jQuery Library -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body{
+            text-align:center;
+            font-family:Arial;
+        }
+
+        .box{
+            margin:20px;
+            padding:20px;
+        }
+
+        img{
+            width:200px;
+            height:200px;
+        }
+
+        button{
+            margin:10px;
+            padding:10px 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>jQuery Fade Effects Demo</h2>
+
+<!-- Elements -->
+<div id="text" class="box">
+    <p>This is sample text</p>
+</div>
+
+<div id="image" class="box">
+    <img src="https://via.placeholder.com/200" alt="Sample Image">
+</div>
+
+<div id="buttonElement" class="box">
+    <button>Sample Button</button>
+</div>
+
+<!-- Control Buttons -->
+<button id="fadein">Fade In</button>
+<button id="fadeout">Fade Out</button>
+<button id="fadetoggle">Fade Toggle</button>
+
+<script>
+$(document).ready(function(){
+
+    $("#fadein").click(function(){
+        $("#text, #image, #buttonElement").fadeIn(1000);
+    });
+
+    $("#fadeout").click(function(){
+        $("#text, #image, #buttonElement").fadeOut(1000);
+    });
+
+    $("#fadetoggle").click(function(){
+        $("#text, #image, #buttonElement").fadeToggle(1000);
+    });
+
+});
+</script>
+
+</body>
+</html>
